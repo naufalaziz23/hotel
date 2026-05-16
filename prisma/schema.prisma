@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("user") // "user" or "admin"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  bookings Booking[]
+}
+
+model Room {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  description String   @db.Text
+  price       Int      // price per night in Rupiah
+  category    String   // "Standard", "Premium", "VIP", "Economy"
+  status      String   @default("Available") // "Available", "Booked", "Maintenance"
+  imageUrl    String
+  capacity    Int      @default(2)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  bookings Booking[]
+}
+
+model Guest {
+  id            Int      @id @default(autoincrement())
+  name          String
+  email         String   @unique
+  phone         String
+  status        String   @default("Active") // "Active", "VIP", "New"
+  totalBookings Int      @default(0)
+  totalSpent    Int      @default(0)
+  rating        Float    @default(0)
+  lastStay      DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  bookings Booking[]
+}
+
+model Booking {
+  id        Int      @id @default(autoincrement())
+  bookingId String   @unique // e.g. "BK-90210"
+  checkIn   DateTime
+  checkOut  DateTime
+  status    String   @default("Pending") // "Confirmed", "Pending", "Checked-in", "Cancelled"
+  amount    Int      // total amount in Rupiah
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId  Int?
+  user    User?  @relation(fields: [userId], references: [id])
+
+  roomId  Int
+  room    Room   @relation(fields: [roomId], references: [id])
+
+  guestId Int
+  guest   Guest  @relation(fields: [guestId], references: [id])
+}
