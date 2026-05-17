@@ -39,20 +39,20 @@ export default function ContactPage() {
             <form className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Full Name</label>
+                  <label className="text-xs font-semibold text-gray-500 uppercase tracking-widest ml-1">Full Name</label>
                   <input type="text" className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:bg-white focus:border-orange-500 transition-all font-medium" placeholder="Your Name" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Email Address</label>
+                  <label className="text-xs font-semibold text-gray-500 uppercase tracking-widest ml-1">Email Address</label>
                   <input type="email" className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:bg-white focus:border-orange-500 transition-all font-medium" placeholder="your@email.com" />
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Subject</label>
+                <label className="text-xs font-semibold text-gray-500 uppercase tracking-widest ml-1">Subject</label>
                 <input type="text" className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:bg-white focus:border-orange-500 transition-all font-medium" placeholder="How can we help?" />
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Message</label>
+                <label className="text-xs font-semibold text-gray-500 uppercase tracking-widest ml-1">Message</label>
                 <textarea rows={4} className="w-full p-4 bg-gray-50 border border-transparent rounded-2xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:bg-white focus:border-orange-500 transition-all resize-none font-medium" placeholder="Write your message here..."></textarea>
               </div>
               <button className="w-full py-4 bg-[#0f172a] text-white font-black rounded-2xl hover:bg-orange-500 transition-all shadow-xl hover:shadow-orange-500/20 transform active:scale-[0.98] uppercase tracking-widest text-sm">
@@ -84,7 +84,7 @@ function ContactCard({ title, content, icon }: { title: string, content: string,
       <div className="text-orange-500 mb-6 bg-orange-50 w-16 h-16 flex items-center justify-center rounded-2xl mx-auto group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white transition-all duration-500">
         {icon}
       </div>
-      <h3 className="text-xs font-black text-gray-400 uppercase tracking-[0.2em] mb-2">{title}</h3>
+      <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-[0.2em] mb-2">{title}</h3>
       <p className="text-xl font-black text-gray-900 tracking-tight">{content}</p>
     </div>
   );
