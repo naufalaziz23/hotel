@@ -24,6 +24,12 @@ const CheckoutContent = () => {
   const [isProcessing, setIsProcessing] = useState(false);
 
   useEffect(() => {
+    console.log("=== MIDTRANS DEBUG ===");
+    console.log("Client Key from Env:", process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY);
+    console.log("======================");
+  }, []);
+
+  useEffect(() => {
     const title = searchParams.get("title");
     const price = searchParams.get("price");
     const image = searchParams.get("image");
